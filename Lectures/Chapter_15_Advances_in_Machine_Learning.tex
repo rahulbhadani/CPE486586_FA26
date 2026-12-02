@@ -1,0 +1,1374 @@
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[aspectratio=169,xcolor=dvipsnames,svgnames,x11names,fleqn]{beamer}
+% \documentclass[aspectratio=169,xcolor=dvipsnames,fleqn]{beamer}
+
+\usetheme{RedVelvet}
+
+\usefonttheme[onlymath]{serif}
+\newcommand{\showanswers}{yes}
+
+
+\usepackage{xspace}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{color}
+\usepackage{physics}
+% \usepackage{mathbb}
+\usepackage{rahul_math}
+\usepackage{bigints}
+
+\usepackage{graphicx} % Allows including images
+\usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule in tables
+\usepackage{tikz,pgfplots}
+
+\usepackage{subfigure}
+\usetikzlibrary{arrows}
+\usepackage{minted}
+\definecolor{LightGray}{gray}{0.9}
+\definecolor{cream}{rgb}{0.92, 0.9, 0.55}
+\definecolor{lightblue}{rgb}{0.68, 0.85, 0.9}
+
+
+\usepackage{xcolor-material}
+\usetikzlibrary{fit}
+\usetikzlibrary{matrix}
+\tikzset{%
+apple/.pic={
+    \fill [MaterialBrown] (-1/8,0)  arc (180:120:1 and 3/2) coordinate [pos=3/5] (@)-- ++(1/6,-1/7)  arc (120:180:5/4 and 3/2) -- cycle;
+    \fill [MaterialLightGreen500] (0,-9/10)  .. controls ++(180:1/8) and ++(  0:1/4) .. (-1/3,  -1) .. controls ++(180:1/3) and ++(270:1/2) .. (  -1,   0) .. controls ++( 90:1/3) and ++(180:1/3) .. (-1/2, 3/4) .. controls ++(  0:1/8) and ++(135:1/8) .. (   0, 4/7)
+    }
+    }
+
+\newcommand{\leftdoublequote}{\textcolor{blue}{\scalebox{3}{``}}}
+
+\newcommand{\rightdoublequote}{\textcolor{blue}{\scalebox{3}{''}}}
+
+
+\usepackage{textcomp}
+\usepackage{fontawesome}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{shapes.callouts}
+\usetikzlibrary{arrows}
+\usetikzlibrary{shapes.geometric, positioning}
+\pgfplotsset{compat=1.8} % or newest version
+
+\usetikzlibrary{positioning}
+
+\definecolor{WildStrawberry}{rgb}{1.0, 0.26, 0.64}
+\definecolor{JungleGreen}{HTML}{00A99A}
+
+\usepackage{bm}
+\usepackage{relsize}
+
+
+
+\tikzset{basic/.style={draw,fill=MediumBlue!20,text width=1em,text badly centered}}
+\tikzset{input/.style={basic,circle}}
+\tikzset{weights/.style={basic,rectangle}}
+\tikzset{functions/.style={basic,circle,fill=MediumBlue!10}}
+
+
+
+\usepackage{listofitems} % for \readlist to create arrays
+\tikzstyle{mynode}=[thick,draw=MediumBlue,fill=MediumBlue!20,circle,minimum size=22]
+
+
+\usepackage{overpic}
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\usepackage{tikz-qtree,tikz-qtree-compat}
+\usetikzlibrary{tikzmark}
+\usetikzlibrary{calc}
+
+\usetikzlibrary{fit}
+\tikzset{%
+apple/.pic={
+    \fill [MaterialBrown] (-1/8,0)  arc (180:120:1 and 3/2) coordinate [pos=3/5] (@)-- ++(1/6,-1/7)  arc (120:180:5/4 and 3/2) -- cycle;
+    \fill [MaterialLightGreen500] (0,-9/10)  .. controls ++(180:1/8) and ++(  0:1/4) .. (-1/3,  -1) .. controls ++(180:1/3) and ++(270:1/2) .. (  -1,   0) .. controls ++( 90:1/3) and ++(180:1/3) .. (-1/2, 3/4) .. controls ++(  0:1/8) and ++(135:1/8) .. (   0, 4/7)
+}
+}
+\usepackage{tikz-qtree,tikz-qtree-compat}
+\usetikzlibrary{tikzmark}
+\usetikzlibrary{calc}
+
+\usetikzlibrary{positioning}
+
+
+\usepackage{bm}
+\usepackage{relsize}
+
+
+
+\tikzset{basic/.style={draw,fill=MediumBlue!20,text width=1em,text badly centered}}
+\tikzset{input/.style={basic,circle}}
+\tikzset{weights/.style={basic,rectangle}}
+\tikzset{functions/.style={basic,circle,fill=MediumBlue!10}}
+
+
+
+\usepackage{listofitems} % for \readlist to create arrays
+\tikzstyle{mynode}=[thick,draw=MediumBlue,fill=MediumBlue!20,circle,minimum size=22]
+
+
+\newmdenv[
+backgroundcolor=androidYellowLight,
+linecolor=androidYellow,
+linewidth=0.5pt,
+roundcorner=10pt,
+skipabove=\baselineskip,
+skipbelow=\baselineskip
+]{MintedFrame}
+
+% Set minted options
+\setminted{
+fontsize=\footnotesize,
+breaklines=true,
+autogobble,
+linenos,
+frame=none
+}
+
+
+\title[CPE 486/586: Machine Learning]{CPE 486/586: Machine Learning for Engineers} % The short title appears at the bottom of every slide, the full title is only on the title page
+\subtitle{15 Advances in Machine Learning and Looking Forward}
+
+\author[Rahul Bhadani] {{\Large \textbf{Rahul Bhadani}}}
+
+\institute[UAH] % Your institution as it will appear on the bottom of every slide, maybe shorthand to save space
+{
+    Electrical \& Computer Engineering,  The University of Alabama in Huntsville
+}
+\date
+
+% \titlegraphic{
+%    \includegraphics[width=0.4\linewidth]{figures/UAH_primary.png}
+% }
+
+\begin{document}
+
+%-------------------------------------------------
+\begin{frame}
+    \titlepage
+\end{frame}
+
+%-------------------------------------------------
+%\begin{frame}{Outline}
+%    \backgroundtableofcontents
+%\end{frame}
+
+
+\begin{frame}{Until Now ...}
+
+\begin{enumerate}
+
+\item Data modality: Non-sequential (tabular with no order for samples or features)
+
+\item Process modality: iterative refinement of solution, but not necessarily sequential (non-generative processes -- hence no notion of sequential)
+
+
+\end{enumerate}
+
+\end{frame}
+
+\begin{frame}{Sequential Data}
+
+
+\begin{columns}
+
+\column{0.33\linewidth}
+
+    \begin{center}
+        \includegraphics[width=1.0\textwidth]{figures/midjourney_2.png}
+        
+        Image/Video
+   
+        
+    \end{center}
+
+     
+        
+\column{0.33\linewidth}
+
+\begin{center}
+
+
+    \includegraphics[width=1.0\textwidth]{figures/recreated_signal_plot.png}
+    
+    Timeseries
+    
+    \end{center}
+    \column{0.33\linewidth}
+
+\begin{center}    
+{
+    % Set font size to 60pt with 72pt line spacing and make it bold
+    \fontsize{15}{15}\selectfont\bfseries
+
+    % Apply a different color to each word using \textcolor{colorname}{text}
+    \textcolor{Red}{Efficient}
+    \textcolor{Blue}{modelling}
+    \textcolor{ForestGreen}{of}
+    \textcolor{DarkOrange}{feature}
+    \textcolor{Purple}{interactions}
+    \textcolor{Teal}{underpins}
+}    
+
+\vspace{20pt}
+Texts/Natural Language/Computer Code
+\end{center}    
+
+
+        
+   
+\end{columns} 
+
+\end{frame}
+
+
+\begin{frame}{Can we use what we learnt so far on Sequential Data?}
+
+Short answer: \textbf{May be!} But not quite!
+
+\vspace{20pt}
+
+{{\textbf{So where is the problem?}}}
+
+\vspace{20pt}
+
+
+\textbf{\textcolor{DarkOrange}{Underlying Assumptions}}
+
+\vspace{20pt}
+
+
+
+\begin{enumerate}
+\item Core assumptions have been that data samples are iid (independent and identically distributed)
+
+\item There are also no temporal or spatial dependence (order of features in the tabular data didn't matter until now).
+
+\item Generally feature length (or number of features are fixed).
+
+\item Non stationarity assumption: data distribution didn't change.
+
+\end{enumerate}
+
+\end{frame}
+
+
+
+\begin{frame}{Learning on Sequential Data}
+
+
+\begin{enumerate}
+
+\item Images: Convolutional Neural Network (CNN)
+
+\item Texts/Natural language: Recurrent Neural Network (RNN), Long Short-Term Memory (LSTM) Network, Gated Recurrent Unit (GRU) Network, Transformer
+\item Videos: CNN + LSTM/GRU/Transformer
+
+\end{enumerate}
+
+\end{frame}
+
+
+\section{Convolutional Neural Network}
+
+\begin{frame}
+    \sectionpage
+\end{frame}
+
+
+
+\begin{frame}{Convolutional Neural Network}
+
+\begin{center}
+    \includegraphics[width=1.0\textwidth]{figures/cnn.jpg}
+    
+    Source: \url{https://www.mathworks.com/discovery/convolutional-neural-network.html}
+\end{center}
+
+\end{frame}
+
+
+\begin{frame}{Building blocks: Convolution}
+
+  \begin{columns}
+        \column{0.4\linewidth}
+    \begin{tblock}{}
+        Convolution is an operation to reduce the number of pixels through some operation that in turn reduces the number of weights to learn.
+    \end{tblock}
+    In convolution, the reduction in number of features happens by sliding a kernel across an image performing the dot product.
+
+
+\column{0.6\linewidth}
+\textbf{Kernel}: It is an $n \times n$ matrix of some numbers whose dimension is usually smaller than the image size.
+
+\begin{center}
+    \includegraphics[width=1.0\textwidth]{figures/Kernel.png}
+\end{center}
+
+\end{columns}
+
+\end{frame}
+
+
+\begin{frame}{Kernels}
+
+    \Large
+    \begin{tblock}{}
+    A particular kernel usually extracts certain features from an image, or basically it performs some sort of image processing.
+    \end{tblock}
+
+\end{frame}
+
+\begin{frame}{Examples of Kernels}
+
+
+    \begin{center}
+        Edges:  $\begin{bmatrix} 0 & 1 & 0 \\ 1 & -4 & 1 \\ 0 & 1 & 0 \end{bmatrix}$
+    \end{center}
+
+    \begin{center}
+        Sharpen:      $\begin{bmatrix} 0 & -1 & 0 \\ -1 & 5 & -1 \\ 0 & -1 & 0 \end{bmatrix}$
+    \end{center}    
+    \begin{center}
+        Box Blur:     $\frac{1}{9} \begin{bmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix}$
+    \end{center}
+
+
+\end{frame}
+
+\begin{frame}{Edge-detection Example}
+    \begin{center}
+        \includegraphics[width=0.7\textwidth]{figures/Edge_detection.pdf}
+    \end{center}
+\end{frame}
+
+
+\begin{frame}{Building Blocks: Pooling}
+    Pooling does a mathematical operation to the output of the convolution image. But you can also apply pooling directly to the image.
+
+\vspace{10pt}
+
+\textbf{Pooling: Downsampling}
+
+\vspace{10pt}
+
+\footnotesize
+
+Combine multiple adjacent nodes into a single node: max-pooling
+\begin{multiequation}
+    \begin{bmatrix}
+        ~ & \cellcolor{blue!30}0 & \cellcolor{blue!30}-1 & -1 & 0\\
+        ~ & \cellcolor{blue!30}-2 & \cellcolor{blue!30}-5 & -5 & -2\\
+        ~ & 2 & -2 & -1 & 3 \\
+        ~ & -1 & 0 & -5 & 0
+    \end{bmatrix}
+    \to \textbf{max}\to
+    \begin{bmatrix}
+        ~ & \cellcolor{blue!30}0 & ~\\
+        ~ & & ~
+    \end{bmatrix}
+\end{multiequation}
+\begin{multiequation}
+    \begin{bmatrix}
+        ~ & 0 & 1 & \cellcolor{red!30}-1 & \cellcolor{red!30}-0 & ~\\
+        ~ & -2 & -5 & \cellcolor{red!30}-5 & \cellcolor{red!30}-2 & ~\\
+        ~ & 2 & -2 & -1 & 3 & ~\\
+        ~ & -1 & 0 & -5 & 0 & ~
+    \end{bmatrix}
+    \to \textbf{max}\to
+    \begin{bmatrix}
+        ~ & \cellcolor{blue!30}0 & \cellcolor{red!30}0 & ~\\
+        ~ & & ~ & ~
+    \end{bmatrix}
+\end{multiequation}
+
+\begin{itemize}
+    \item Reduces the dimensionality of the input to subsequent
+    layers and thus, the number of weights to be learned
+    \item Further, it protects the network from (slightly) noisy inputs
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lenet}
+        \begin{center}
+            \includegraphics[width=1.0\textwidth]{figures/Lenet.png}
+            Source: \url{http://vision.stanford.edu/cs598_spring07/papers/Lecun98.pdf}
+        \end{center}
+        \begin{itemize}
+            \item One of the earliest, most famous deep learning models – achieved remarkable performance at handwritten digit recognition ($< 1$\% test error rate on MNIST dataset)
+            \item Used sigmoid (or logistic) activation functions between layers and mean-pooling, both of which are pretty uncommon in modern architectures
+        \end{itemize}
+        
+\end{frame}
+
+
+\section{Recurrent Neural Networks}
+
+\begin{frame}
+    \sectionpage
+\end{frame}
+
+
+\begin{frame}{Recurrent Connections and Recurrent Neural Networks}
+  \textbf{Recurrent Connection:}
+  Introduction of a cycle in a network.
+
+
+  \textbf{Recurrent Neural Network (RNN):}
+  Any neural network that contains a cycle within its network connection.
+
+  There are many types of RNN. We will see the \textbf{Elman network} (1990, Elman).
+
+  \begin{center}
+    \tikzstyle{neuron}=[circle,draw,fill=red!20,minimum size=3.5em,inner sep=0, node distance=2cm]
+    \tikzstyle{input}=[rectangle,draw,fill=blue!20,minimum size=3em,inner sep=5pt]
+
+    \begin{tikzpicture}[>=stealth]
+      \node[input] (xt) {$x_t$};
+      \node[neuron, right=of xt] (ht) {$h_t$};
+      \node[neuron, right=of ht] (yt) {$y_t$};
+
+      \draw[->] (xt) -- (ht);
+      \draw[->] (ht) -- (yt);
+      \draw[->] (ht) to[out=45,in=135,loop] (ht);
+    \end{tikzpicture}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}{See an Example RNN Network}
+  The feedback loop in Recurrent Neural Networks (RNNs) networks makes it possible to establish long-range dependence on sequential data.
+
+  \bigskip
+  To understand how these networks process sequential data over time, we can "unroll" the network.
+  
+  \centering
+    \begin{tikzpicture}[scale=0.8, transform shape, node distance=1cm, auto]
+        % Input layer
+        \node (input) [rectangle, draw, minimum width=1cm, minimum height=0.7cm] {$0.75$};
+        \node (input_text) [below=0.1cm of input] {input};
+
+        % Weight W1
+        \node (W1) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of input] {$\times 1.8$};
+		\node (W1text) [below=0.1cm of W1] {W1};
+		
+        % Summation
+        \node (sum) [circle, draw, minimum size=0.5cm, right=of W1] {$\sum$};
+
+        % Bias b1
+        \node (b1) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of sum] {$+0.0$};
+        \node (b1text) [below=0.1cm of b1] {b1};
+
+        % Activation function
+        \node (activation) [rectangle, draw, minimum width=1.5cm, minimum height=1cm, right=of b1] {ReLU/tanh};
+        
+
+        % Weight W3
+        \node (W3) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of activation] {$\times 1.1$};
+        \node (W3text) [below=0.1cm of W3] {W3};
+
+        % Bias b2
+        \node (b2) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of W3] {$+0.0$};
+          \node (b2text) [below=0.1cm of b2] {b2};
+
+
+        % Output layer
+        \node (output) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of b2] {};
+        \node (output_text) [below=0.1cm of output] {output};
+
+        % Feedback connection (W2)
+        \coordinate (feedback_start) at ([xshift=0.5cm]activation.east); % Point after activation
+        \node (W2) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, below=1.4cm of activation] {$\times -0.5$};
+        \node (hidden_text) [below=0.1cm of W2] {W2};
+        \node (hidden_to_hidden_text) [below right=0.1cm and 0.1cm of W2] {hidden to hidden};
+
+        % Arrows
+        \draw [->] (input) -- (W1);
+        \draw [->] (W1) -- (sum);
+        \draw [->] (sum) -- (b1);
+        \draw [->] (b1) -- (activation);
+        \draw [->] (activation) -- (W3);
+        \draw [->] (W3) -- (b2);
+        \draw [->] (b2) -- (output);
+        \draw [->] (feedback_start) to[bend left] (W2);
+        \draw [->] (W2) to[bend left] (sum);
+
+    \end{tikzpicture}
+  
+
+\end{frame}
+
+\begin{frame}{Unrolling the RNN Network}
+
+  \centering
+    \begin{tikzpicture}[scale=0.8, transform shape, node distance=1cm, auto]
+        % Input layer
+        \node (input) [rectangle, draw, minimum width=1cm, minimum height=0.7cm] {$0.75$};
+        \node (input_text) [below=0.1cm of input] {input};
+        \node (input_text_label) [above=0.1cm of input] {\textbf{Yesterday's value}};
+
+        % Weight W1
+        \node (W1) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of input] {$\times 1.8$};
+		\node (W1text) [below=0.1cm of W1] {W1};
+		
+        % Summation
+        \node (sum) [circle, draw, minimum size=0.5cm, right=of W1] {$\sum$};
+
+        % Bias b1
+        \node (b1) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of sum] {$+0.0$};
+        \node (b1text) [below=0.1cm of b1] {b1};
+
+        % Activation function
+        \node (activation) [rectangle, draw, minimum width=1.5cm, minimum height=1cm, right=of b1] {ReLU/tanh};
+        
+
+        % Weight W3
+        \node (W3) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of activation] {$\times 1.1$};
+        \node (W3text) [below=0.1cm of W3] {W3};
+
+        % Bias b2
+        \node (b2) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of W3] {$+0.0$};
+          \node (b2text) [below=0.1cm of b2] {b2};
+
+
+        % Output layer
+        \node (output) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of b2] {};
+        \node (output_text) [below=0.1cm of output] {output};
+        \node (output_text_label) [below=0.1cm of output_text] {\textbf{Predicted Today's value}};
+
+      
+        
+        % Second row nodes (copies with "_2" suffix)
+    \node (input_2) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, below=4cm of input] {$0.75$};
+    \node (input_text_2) [below=0.1cm of input_2] {input};
+    \node (input_text_2_label) [above=0.1cm of input_2] {\textbf{Today's value}};
+
+    % Weight W1_2
+    \node (W1_2) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of input_2] {$\times 1.8$};
+    \node (W1text_2) [below=0.1cm of W1_2] {W1};
+    
+    % Summation_2
+    \node (sum_2) [circle, draw, minimum size=0.5cm, right=of W1_2] {$\sum$};
+
+    % Bias b1_2
+    \node (b1_2) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of sum_2] {$+0.0$};
+    \node (b1text_2) [below=0.1cm of b1_2] {b1};
+
+    % Activation function_2
+    \node (activation_2) [rectangle, draw, minimum width=1.5cm, minimum height=1cm, right=of b1_2] {ReLU/tanh};
+    
+    % Weight W3_2
+    \node (W3_2) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of activation_2] {$\times 1.1$};
+    \node (W3text_2) [below=0.1cm of W3_2] {W3};
+
+    % Bias b2_2
+    \node (b2_2) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of W3_2] {$+0.0$};
+    \node (b2text_2) [below=0.1cm of b2_2] {b2};
+
+    % Output layer_2
+    \node (output_2) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, right=of b2_2] {};
+    \node (output_text_2) [below=0.1cm of output_2] {output};
+    \node (output_text_2_label) [below=0.1cm of output_text_2] {\textbf{Predicted Tomorrow's value}};
+
+    % Feedback connection (W2)_2
+    \coordinate (feedback_start_2) at ([xshift=0.5cm]activation_2.east); % Point after activation
+    
+      % Feedback connection (W2)
+        \coordinate (feedback_start) at ([xshift=0.5cm]activation.east); % Point after activation
+        
+        \node (W2) [rectangle, draw, minimum width=1cm, minimum height=0.7cm, below=1.4cm of activation] {$\times -0.5$};
+        \node (hidden_text) [below=0.1cm of W2] {W2};
+        \node (hidden_to_hidden_text) [below right=0.1cm and 0.1cm of W2] {hidden to hidden};
+
+        % Arrows
+        \draw [->] (input) -- (W1);
+        \draw [->] (W1) -- (sum);
+        \draw [->] (sum) -- (b1);
+        \draw [->] (b1) -- (activation);
+        \draw [->] (activation) -- (W3);
+        \draw [->] (W3) -- (b2);
+        \draw [->] (b2) -- (output);
+        \draw [->] (feedback_start) to[bend left] (W2);
+        \draw [->] (W2) to[bend right] (sum_2);
+
+    % Connections for first row
+    \draw[->] (input) -- (W1);
+    \draw[->] (W1) -- (sum);
+    \draw[->] (sum) -- (b1);
+    \draw[->] (b1) -- (activation);
+    \draw[->] (activation) -- (W3);
+    \draw[->] (W3) -- (b2);
+    \draw[->] (b2) -- (output);
+
+    % Connections for second row
+    \draw[->] (input_2) -- (W1_2);
+    \draw[->] (W1_2) -- (sum_2);
+    \draw[->] (sum_2) -- (b1_2);
+    \draw[->] (b1_2) -- (activation_2);
+    \draw[->] (activation_2) -- (W3_2);
+    \draw[->] (W3_2) -- (b2_2);
+    \draw[->] (b2_2) -- (output_2);
+
+
+    \end{tikzpicture}
+  
+  
+\end{frame}
+
+
+\begin{frame}{LSTM}
+    \begin{center}
+   \includegraphics[width=0.8\textwidth]{figures/LSTM.png}
+  \end{center}
+  
+    Source: \url{https://github.com/dvgodoy/dl-visuals}
+
+
+\end{frame}
+
+\begin{frame}{What's special in LSTM}
+\begin{tblock}{Central Idea}
+LSTM Introduces cell state and gating mechanisms to preserve long-term information. A memory cell (interchangeably block) which can maintain its state over time, consisting of an explicit memory (aka the cell state vector) and gating units which regulate the information flow into and out of the memory.
+\end{tblock}
+ 
+ There are 3 kinds of gating mechanism:
+  \begin{itemize}
+    \item \textbf{Forget Gate}: Decides what information to discard
+    \item \textbf{Input Gate}: Decides what new information to store
+    \item \textbf{Output Gate}: Decides what to output
+  \end{itemize}
+
+
+\end{frame}
+
+\begin{sectionframe}{\faBattleNet}{Transformers}
+\end{sectionframe}
+
+\begin{frame}{Transformer}
+  The Transformer architecture is behind models like ChatGPT and BERT.
+
+  \bigskip
+  These are generative AI models that are text based.
+
+  \bigskip
+  The Transformer was first proposed in 2017 in the paper ``Attention is all you need".
+
+  \bigskip
+  \begin{center}
+    \begin{tikzpicture}
+      \node (input) [rectangle, draw] {Input};
+      \node (transformer) [rectangle, draw, right=of input, xshift=1cm] {Transformer};
+      \node (output) [rectangle, draw, right=of transformer, xshift=1cm] {Output};
+      \draw[->] (input) -- (transformer);
+      \draw[->] (transformer) -- (output);
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Transformer Architecture}
+
+  \begin{center}
+   \includegraphics[width=0.47\textwidth]{figures/Transformer_full_architecture.png}
+  \end{center}
+\end{frame}
+
+
+
+\begin{frame}{Transformer - Attention Mechanism}
+  The main technology or innovation behind the transformer is the ``Attention Mechanism".
+
+
+  \begin{center}
+
+  \end{center}
+
+  \bigskip
+  \textbf{An example text:}
+  \textit{As aliens entered our planet and began to colonize Earth}
+
+  \bigskip
+  As a model generates a text word by word, it has the ability to reference or tend to words that are relevant to the generated word.
+
+  \bigskip
+  How the model learns which previous word to tend to is done via back-propagation.
+\end{frame}
+
+
+\begin{frame}{Self-Attention}
+
+\begin{center}
+  \begin{center}
+   \includegraphics[width=0.67\textwidth]{figures/neural-self-attention-cover.png}
+  \end{center}
+\end{center}
+
+\end{frame}
+
+\begin{frame}{External Attention}
+
+Use shared memory units
+
+  \begin{center}
+   \includegraphics[width=0.65\textwidth]{figures/external_attention.png}
+   
+   \footnotesize
+   
+   Paper: Beyond Self-attention: External Attention using Two Linear Layers for Visual Tasks \url{https://arxiv.org/pdf/2105.02358}   
+   
+  \end{center}
+
+
+
+\end{frame}
+
+
+\section{Generative Adversarial Network}
+
+\begin{frame}
+    \sectionpage
+\end{frame}
+
+
+
+%------------------------------------------------
+\begin{frame}{Example of a Complex $p_{data}(\x)$ }
+\begin{center}
+\includegraphics[width=.3\textwidth]{figures/gan-p1.jpg}
+\includegraphics[width=.3\textwidth]{figures/gan-p2.jpg}
+\includegraphics[width=.3\textwidth]{figures/gan-p3.jpg}\\
+\Large {\color{MediumRed}None of these people are real!}
+\end{center}
+\end{frame}
+
+
+\begin{frame}{Generative Models}
+
+\begin{center}
+
+\Large
+
+Learn to model the underlying probability distribution of the training data, enabling them to generate new data samples that resemble the original dataset.
+
+\end{center}
+
+\end{frame}
+
+
+\begin{frame}{Types of Generative Models}
+
+\begin{enumerate}
+
+\item  \textbf{Likelihood-based Models:} Variational Autoencoders (VAEs), Normalizing Flows, Autoregressive Models
+
+\item \textbf{Implicit Models:} Generative Adversarial Networks
+
+\item \textbf{Energy-based Models}
+
+\end{enumerate}
+
+\end{frame}
+
+\begin{frame}{Generative Adversarial Net}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.15]
+            \node[circle, draw, thick] (z) {$\zbf$};
+            \node[circle, draw, thick, right=5em of z] (x) {$\x_{fake}$};
+            \draw[-stealth, thick] (z) -- node[above] {$G(\zbf)$} node[below] {generator} (x);
+            \node[left=of z] (i) {};
+            \draw[-stealth, thick] (i) -- node[above] {$p_g(\zbf)$} (z);
+            \node[above=of x, circle, draw, thick] (xt) {$\x_{real}$};
+            \node[left=5em of xt] (it) {};
+            \draw[-stealth, thick] (it) -- node[above] {$p_{data}(\x)$} (xt);
+            \node[circle, draw, thick, right=5em of x, yshift=2.5em] (D) {$\x$};
+            \node[right=7em of D] (out) {real?};
+            \draw[-stealth, thick] (D) -- node[above] {$D(\x)$} node[below] {discriminator} (out);
+                    
+            \node[right=2.5em of x, circle, fill, inner sep=0.15em] (pt1) {};
+            \node[right=2.5em of xt, circle, fill, inner sep=0.15em] (pt2) {};
+                    
+            \draw[dashed, thick] (pt1) edge[bend left] (pt2);
+                    
+            \node[circle, draw, thick, fill=white, inner sep=0.15em] at ([xshift=-0.9em, yshift=4em]pt1.north) (pt3) {};
+                    
+            \draw[-stealth, thick] (x) -- (pt1);
+            \draw[-stealth, thick] (xt) -- (pt2);
+            \draw[-stealth, thick] (pt3) -- (D);
+        
+        \end{tikzpicture}
+        \end{center}
+        
+\end{frame}
+
+
+
+%------------------------------------------------
+\begin{frame}{Generative Adversarial Net}
+    \small
+\begin{block}{}
+\begin{itemize}
+    \item We have two neural network in a GAN
+    \begin{itemize}
+        \item The network $G$'s goal is to generate sample that look like they came from $p_{data}(\x)$. 
+        \item The network $D$'s goal is to effectively discriminate between real samples from $p_{data}(\x)$ and fake samples from $G$. 
+    \end{itemize}
+    \item The goals of $G$ and $D$ are different! We can view this scenario as a game between $D$ and $G$. 
+\end{itemize}
+\end{block}
+
+
+\end{frame}
+
+
+\begin{frame}{Formally Defining the Optimization Task}
+
+\begin{center}
+\includegraphics[height=.7\textheight]{figures/gan-opt.png}\\
+From Roger Grosse's GAN lecture notes.
+\end{center}
+
+\end{frame}
+
+
+
+%------------------------------------------------
+\begin{frame}{GAN example: Cycle GANs}
+
+\begin{block}{}
+\begin{itemize}
+\item Image-to-image translation involves generating a new synthetic version of a given image with a specific modification, such as translating a summer landscape to winter
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+
+
+%------------------------------------------------
+\begin{frame}{GAN example: Cycle GANs}
+\begin{center}
+\includegraphics[width=.8\textwidth]{figures/gan-style.png}
+\end{center}
+\end{frame}
+
+
+
+\section{Diffusion Model}
+
+\begin{frame}
+    \sectionpage
+\end{frame}
+
+    \begin{frame}{Diffusion Model are non-Adversarial}
+    \begin{center}
+    \textbf{Adversarial Models such as GAN are difficult to train.}
+    
+      \includegraphics[width=0.19\textwidth, trim={0 0 0 0}, clip]{figures/hundred.png}
+    
+    \textbf{Discriminator can be too good!!}
+    \end{center}
+        
+    \end{frame}
+    
+    
+      %------------------------------------------------
+    \begin{frame}{Inspiration behind Diffusion Model}
+    \begin{center}
+    {
+    \Large \bf \color{DarkViolet}
+        Inspired by non-equilibrium behavior in Thermodynamics
+    }
+    
+     \includegraphics[width=0.19\textwidth, trim={0 0 0 0}, clip]{figures/inkdrop_start.png}
+     \includegraphics[width=0.19\textwidth, trim={0 0 0 0}, clip]{figures/inkdrop_later.png}
+    
+    {
+    \Large \bf \color{Magenta}
+        The drop of ink eventually diffuses into the water until it reaches equilibrium.
+    }
+    \end{center}
+    \end{frame}
+    
+    %------------------------------------------------
+    \begin{frame}{Intuition behind Diffusion Model}
+    \begin{center}
+    {
+    \large \bf \color{DarkViolet}
+        In the physical world, the reversal of the diffusion process is not possible. But that's what the diffusion model is trying to do.
+    }
+    
+    \vspace{20pt}
+    \begin{columns}
+    \column{0.44\linewidth}
+    \raggedleft
+     \includegraphics[width=0.44\textwidth, trim={0 0 0 0}, clip]{figures/inkdrop_later.png}
+     \column{0.12\linewidth}
+     \raggedleft
+    \Huge \faArrowCircleRight~~
+     \column{0.44\linewidth}
+     \raggedright
+     \includegraphics[width=0.44\textwidth, trim={0 0 0 0}, clip]{figures/inkdrop_start.png}
+    \end{columns} 
+    \end{center}
+    \end{frame}
+    
+    %------------------------------------------------
+    \begin{frame}{Intuition behind Diffusion Model}
+    \begin{center}
+    \Large \bf \color{WildStrawberry}
+        In the ink-water diffusion example, the drop of the ink at one spot includes some information.
+    \end{center}
+    \vspace{20pt}
+    \begin{center}
+    \Large \bf \color{JungleGreen}
+      As the diffusion process progresses, we lose information, and eventually, we only have noise.
+    \end{center}
+    \end{frame}
+    
+    
+    %------------------------------------------------
+    \begin{frame}{Intuition behind Diffusion Model}
+    \begin{center}
+    {\Large \bf \color{WildStrawberry}
+      In the image domain:
+    }
+    \vspace{15pt}
+      \begin{columns}
+          \column{0.3\linewidth}
+               \includegraphics[width=0.82\textwidth, trim={0 0 0 0}, clip]{figures/Midjourney_1.png}
+               Clear information
+    \column{0.3\linewidth}
+               \includegraphics[width=0.82\textwidth, trim={0 0 0 0}, clip]{figures/Midjourney_1_noisy_mid.png}
+               Some loss of information
+               \column{0.3\linewidth}
+               \includegraphics[width=0.82\textwidth, trim={0 0 0 0}, clip]{figures/Midjourney_1_noisy.png}
+               Just noise
+      \end{columns}
+      \vspace{15pt}
+      {\Large \bf \color{NavyBlue}
+      Working backward from just noise to a proper image is what a diffusion model tries to achieve.
+    }
+    \end{center}
+    \end{frame}
+    
+    %------------------------------------------------
+    \begin{frame}{The Working Principle of the Diffusion Model}
+    \begin{center}
+      {\Large \bf \color{purple}
+        Add noise to the original image and then later learn how to reverse this noise process.
+    }
+    \end{center}
+    \end{frame}
+    
+    %------------------------------------------------
+    \begin{frame}{The Working Principle of the Diffusion Model}
+    \begin{center}
+      {\Large \bf \color{purple}
+        Apply noise following a Markov chain/Markov Process.
+    }
+    \vspace{15pt}
+      \begin{columns}
+          \column{0.21\linewidth}
+               \includegraphics[width=0.82\textwidth, trim={0 0 0 0}, clip]{figures/Midjourney_1.png}
+               \column{0.05\linewidth}
+               \huge \faArrowCircleRight
+               \column{0.21\linewidth}
+               \includegraphics[width=0.82\textwidth, trim={0 0 0 0}, clip]{figures/Midjourney_1_noisy_early.png}
+                \column{0.05\linewidth}
+               \huge \faArrowCircleRight
+            \column{0.21\linewidth}
+               \includegraphics[width=0.82\textwidth, trim={0 0 0 0}, clip]{figures/Midjourney_1_noisy_mid.png}
+                \column{0.05\linewidth}
+               \huge \faArrowCircleRight
+               \column{0.21\linewidth}
+               \includegraphics[width=0.82\textwidth, trim={0 0 0 0}, clip]{figures/Midjourney_1_noisy.png}
+      \end{columns}
+      \vspace{15pt}
+        {\large \bf \color{MediumBlue}
+       At each time step, we add a little bit of noise to the image until the image only consists of the noise. We have 100-1000 long Markov chain.
+    }
+    \end{center}
+    \end{frame}
+    
+    \begin{frame}{Noise in the Diffusion Model}
+        \begin{center}
+        {\large \bf \color{MediumBlue}
+            Gaussian Noise: $\Ncal(\mu , \sigma^2)$
+        }
+         \includegraphics[width=0.32\textwidth, trim={0 0 0 0}, clip]{figures/gaussian_distribution.pdf}
+    
+          \begin{tabular}{|c|}
+    \hline
+    25 \\
+    \hline
+    67 \\
+    \hline
+    \end{tabular} + $\Ncal(\mu , \sigma^2)$  =     \begin{tabular}{|c|}
+    \hline
+    26.63 \\
+    \hline
+    66.55 \\
+    \hline
+    \end{tabular} 
+    
+      \vspace{15pt}
+    Repeat the process.
+        \end{center}
+    \end{frame}
+    
+    \begin{frame}{Idea Behind Removing the Noise (Working Backward)}
+        \begin{center}
+               \includegraphics[width=0.75\textwidth, trim={0 0 0 0}, clip]{figures/DiffusionModel.pdf}
+    
+               \vspace{15pt}
+                {\large \bf \color{MediumGreen}
+       The type of CNN used in the original paper is called UNet.
+    }
+        \end{center}
+    \end{frame}
+
+
+
+\section{Variational AutoEncoder}
+
+\begin{frame}
+    \sectionpage
+\end{frame}
+
+\begin{frame}{}
+
+
+\begin{center}
+
+
+\Large
+
+AutoEncoder + Variational Inference
+
+\end{center}
+
+\end{frame}
+
+
+\begin{frame}{}
+    \begin{itemize}
+        \item \large Recall the generator network:
+    \end{itemize}
+
+    
+    % The Diagram
+    \begin{center}
+    \resizebox{\textwidth}{!}{% Resize to fit slide width
+    \begin{tikzpicture}[>=Latex, auto, node distance=0.5cm]
+        
+        % --- Part 1: Vertical Stack (Left) ---
+        \node[draw, minimum width=1cm, minimum height=0.6cm] (z) {$\mathbf{z}$};
+        \node[left=0.1cm of z, font=\small] {code vector};
+        
+        % Empty blocks
+        \node[draw, minimum width=2.5cm, minimum height=0.8cm, above=0.6cm of z] (layer1) {};
+        \node[draw, minimum width=2.5cm, minimum height=0.8cm, above=0.4cm of layer1] (layer2) {};
+        
+        % Top block
+        \node[draw, minimum width=2cm, minimum height=0.8cm, above=0.6cm of layer2] (x) {$\mathbf{x} = G(\mathbf{z})$};
+        \node[left=0.1cm of x, font=\small] {sample};
+        
+        % Arrows
+        \draw[->] (z) -- (layer1);
+        \draw[->] (layer1) -- (layer2);
+        \draw[->] (layer2) -- (x);
+
+        % --- Part 2: Distribution Plot (Middle Left) ---
+        \coordinate[right=4cm of layer1] (plotcenter);
+        
+        % Axes
+        \draw[<->, thick] ($(plotcenter)-(0.8,0)$) -- ($(plotcenter)+(0.8,0)$);
+        \draw[<->, thick] ($(plotcenter)-(0,0.8)$) -- ($(plotcenter)+(0,0.8)$);
+        
+        % Blue Circles
+        \draw[blue, thick] (plotcenter) circle (0.35cm);
+        \draw[blue, thick] (plotcenter) circle (0.6cm);
+        
+        % Caption below plot
+        \node[below=1.5cm of plotcenter, align=center, text width=5cm, font=\scriptsize] 
+        {Each dimension of the code vector is sampled independently from a simple distribution, e.g. Gaussian or uniform.};
+
+        % Arrow to next stage
+        \draw[->, line width=1pt] ($(plotcenter)+(1.2,0)$) -- ++(1,0);
+
+        % --- Part 3: Generator Blocks (Middle Right) ---
+        \node[draw, right=2.8cm of plotcenter, minimum height=2.5cm, minimum width=0.6cm] (gen1) {};
+        \node[draw, right=0.5cm of gen1, minimum height=2.5cm, minimum width=0.6cm] (gen2) {};
+        \node[draw, right=0.5cm of gen2, minimum height=2.5cm, minimum width=0.6cm] (gen3) {};
+        
+        % Connecting arrows inside generator
+        \draw[->] (gen1) -- (gen2);
+        \draw[->] (gen2) -- (gen3);
+        
+        % Caption below generator
+        \node[below=0.25cm of gen2, align=center, text width=3.5cm, font=\scriptsize] 
+        {This is fed to a (deterministic)\\ generator network.};
+
+        % Arrow to image
+        \draw[->, line width=1pt] ($(gen3.east)+(0.2,0)$) -- ++(1,0);
+
+        % --- Part 4: Output Image (Right) ---
+        \node[right=1.5cm of gen3, inner sep=0pt] (image) {
+            % Placeholder image used here
+            \includegraphics[width=2.5cm, height=2cm]{example-image}
+        };
+        
+        % Caption below image
+        \node[below=0.5cm of image, align=center, text width=3cm, font=\scriptsize] 
+        {The network outputs an image.};
+
+    \end{tikzpicture}
+    }
+    \end{center}
+
+    
+    \footnotesize
+
+    \begin{itemize}
+        \item One of the goals of unsupervised learning is to learn representations of images, sentences, etc.
+        \item With reversible models, $\mathbf{z}$ and $\mathbf{x}$ must be the same size. Therefore, we can't reduce the dimensionality.
+        \item With AutoEncoder, generative
+model can explicitly learn a low-dimensional representation.
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}
+    % Frame Title with specific color to match image
+    \frametitle{Autoencoders}
+
+    \begin{itemize}
+        \item An \textcolor{red!80!black}{autoencoder} is a feed-forward neural net whose job it is to take an input $\mathbf{x}$ and predict $\mathbf{x}$.
+        \item To make this non-trivial, we need to add a \textcolor{red!80!black}{bottleneck layer} whose dimension is much smaller than the input.
+    \end{itemize}
+
+ 
+
+    \begin{center}
+    \begin{tikzpicture}[
+        node distance=0.5cm,
+        box/.style={draw, rectangle, minimum width=3cm, minimum height=0.5cm, align=center, font=\small},
+        arrow/.style={-Latex, thick},
+        label text/.style={font=\small},
+        brace/.style={decorate, decoration={brace, amplitude=6pt, mirror, raise=5pt}, thick}
+    ]
+        % --- Neural Net Boxes ---
+        \node[box] (input) {784 units};
+        \node[box, above=of input] (enc_hidden) {100 units};
+        \node[box, above=of enc_hidden] (code) {20 units};
+        \node[box, above=of code] (dec_hidden) {100 units};
+        \node[box, above=of dec_hidden] (recon) {784 units};
+
+        % --- Arrows ---
+        \draw[arrow] (input) -- (enc_hidden);
+        \draw[arrow] (enc_hidden) -- (code);
+        \draw[arrow] (code) -- (dec_hidden);
+        \draw[arrow] (dec_hidden) -- (recon);
+
+        % --- Left Labels ---
+        % Using "left=of" and anchors to align text nicely
+        \node[left=0.3cm of input] {input};
+        \node[left=0.3cm of code] {code vector};
+        \node[left=0.3cm of recon] {reconstruction};
+
+        % --- Right Braces (Encoder / Decoder) ---
+        
+        % Encoder brace: From bottom of input to bottom of code vector
+        \draw[brace] (input.south east) -- (code.south east) 
+            node[midway, xshift=1.5cm] {encoder};
+
+        % Decoder brace: From top of code vector to top of reconstruction
+        \draw[brace] (code.north east) -- (recon.north east) 
+            node[midway, xshift=1.5cm] {decoder};
+
+    \end{tikzpicture}
+    \end{center}
+
+\end{frame}
+
+
+\begin{frame}{Variational Inference}
+
+Overall, we try to  maximize the variational lower bound.
+
+\begin{equation*}
+        \log p(\mathbf{x}) \ge \mathcal{F}(\theta, q) = \mathbb{E}_q [\log p(\mathbf{x}|\mathbf{z})] - \mathrm{D}_{\mathrm{KL}}(q\|p).
+    \end{equation*}
+    
+    Readings:
+    
+    \begin{enumerate}
+    \item Variational Inference: A Review for Statisticians \url{https://arxiv.org/pdf/1601.00670}
+    \item Variational Autoencoders: \url{https://web.archive.org/web/20250918190216/https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/slides/lec17.pdf}
+    \end{enumerate}
+
+\end{frame}
+
+
+
+\section{Graph Neural Network}
+
+\begin{frame}
+    \sectionpage
+\end{frame}
+
+\begin{frame}{Graphs as structured data with relations}
+
+\begin{center}
+
+
+ \includegraphics[width=1.0\textwidth, trim={0 0 0 0}, clip]{figures/graphs_in_the_world.png}
+ 
+\end{center}
+
+\end{frame}
+
+\begin{frame}{Graph Definitions}
+
+    % Mathematical Definition Section
+    \Large % Increase font size slightly to match slide style
+    $G = (V, E)$
+    
+    \vspace{0.5em}
+    
+    \begin{itemize}
+        \item $V$ is a set of nodes
+        \item $E$ is a set of tuples of form $(u, v)$, where there is an edge between $u$ and $v$
+        \item $G$ is a graph
+    \end{itemize}
+
+    \vspace{1.5cm} % Add vertical space between text and diagrams
+
+    % Diagrams Section using Columns
+    \begin{columns}
+        
+        % Left Column: Undirected Edge
+        \begin{column}{0.5\textwidth}
+            \centering
+            % Placeholder for image file if you prefer not to use TikZ:
+            % \includegraphics[width=0.8\textwidth]{placeholder_undirected.png}
+            
+            \begin{tikzpicture}[
+                node distance=1.5cm,
+                main/.style={circle, draw, fill=gray!15, minimum size=1.2cm, inner sep=0pt}
+            ]
+                \node[main] (u) {u};
+                \node[main] (v) [right=of u] {v};
+                \draw (u) -- (v);
+            \end{tikzpicture}
+            
+            \vspace{0.5em}
+            \par Undirected edge
+        \end{column}
+
+        % Right Column: Directed Edge
+        \begin{column}{0.5\textwidth}
+            \centering
+            % Placeholder for image file if you prefer not to use TikZ:
+            % \includegraphics[width=0.8\textwidth]{placeholder_directed.png}
+            
+            \begin{tikzpicture}[
+                node distance=1.5cm,
+                main/.style={circle, draw, fill=gray!15, minimum size=1.2cm, inner sep=0pt}
+            ]
+                \node[main] (u) {u};
+                \node[main] (v) [right=of u] {v};
+                \draw[-{Stealth[length=3mm]}] (u) -- (v); % Directed arrow
+            \end{tikzpicture}
+            
+            \vspace{0.5em}
+            \par Directed edge
+        \end{column}
+        
+    \end{columns}
+
+\end{frame}
+
+\begin{frame}
+    \frametitle{Message Passing Framework}
+    \centering
+    
+    % --- Diagram Placeholder using tikz and includegraphics ---
+    % We use tikz to create a node that includes the image. 
+    % This structure mimics the original image layout, though 
+    % the image itself contains the full diagram.
+
+
+\begin{center}
+
+ \includegraphics[width=0.5\textwidth, trim={0 0 0 0}, clip]{figures/message_passing.png}
+ 
+\end{center}
+
+    \vspace{0.1cm}
+    
+    \footnotesize
+    
+    % --- Mathematical Equations ---
+    % The core message passing equation
+    \begin{align*}
+        \mathbf{h}_u^{(k+1)} &= \text{UPDATE}^{(k)}\left(\mathbf{h}_u^{(k)}, \text{AGGREGATE}^{(k)}\left(\left\{\mathbf{h}_v^{(k)}, \forall v \in \mathcal{N}(u)\right\}\right)\right) \\
+        \mathbf{h}_u^{(k+1)} &= \text{UPDATE}^{(k)}\left(\mathbf{h}_u^{(k)}, \mathbf{m}_{\mathcal{N}(u)}^{(k)}\right)
+    \end{align*}
+    
+
+    \begin{itemize}
+        \item $\mathbf{h}_u^{(k)}$ is the **node embedding** (or hidden state) of node $u$ at layer $k$.
+        \item $\mathcal{N}(u)$ is the set of **neighbors** of node $u$.
+        \item $\text{AGGREGATE}$ combines the neighbor embeddings to form a **message** $\mathbf{m}_{\mathcal{N}(u)}^{(k)}$.
+        \item $\text{UPDATE}$ combines the node's current embedding and the aggregated message to produce the next layer's embedding.
+    \end{itemize}
+
+\end{frame}
+
+\section{Looking Forward}
+
+\begin{frame}
+    \sectionpage
+\end{frame}
+
+\begin{frame}{Machine Learning and Beyond}
+
+\begin{enumerate}
+
+\item Reinforcement Learning
+
+\item One-shot Learning
+
+\item Immitation Learning
+
+\item Physics-informed Machine Learning
+
+\item Neural Ordinary Differential Equations and Partial Differential Equations
+
+\item Adversarial Training of Machine Learning Models
+
+\item Machine Learning in Topological Spaces (\url{https://openreview.net/forum?id=3G56xClPYg})
+
+\item Machine Learning in Hyperbolic Spaces (\url{https://arxiv.org/pdf/2501.06934})
+
+\item Quantum Machine Learning
+\end{enumerate}
+
+\end{frame}
+
+
+    \begin{frame}
+        \Huge{\centerline{\color{MediumBlue}\textbf{The End ... Of The Beginning}}}
+    \end{frame}
+
+\end{document}
